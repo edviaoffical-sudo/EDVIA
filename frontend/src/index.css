@@ -1,0 +1,47 @@
+:root {
+  /* EDVIA BRAND COLOURS */
+  --brand: #0F6B7A;
+  --brand-hover: #0A4F5C;
+  --brand-soft: #D1E2EB;
+
+  /* TEXT */
+  --text: #5F7075;
+  --text-h: #14262B;
+  --ink: #14262B;
+
+  /* BACKGROUNDS */
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-soft: #F3F6F5;
+
+  /* BORDERS */
+  --border: #E2E7E5;
+
+  /* ACCENTS */
+  --accent: var(--brand);
+  --accent-bg: rgba(15, 107, 122, 0.10);
+  --accent-border: rgba(15, 107, 122, 0.35);
+
+  --success: #D2DFD2;
+  --social-bg: rgba(209, 226, 235, 0.35);
+  --code-bg: #F1F0E9;
+
+  --shadow:
+    rgba(20, 38, 43, 0.08) 0 10px 15px -3px,
+    rgba(20, 38, 43, 0.04) 0 4px 6px -2px;
+
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

@@ -1,0 +1,3424 @@
+
+/* =========================================
+   EDVIA - GLOBAL DESIGN SYSTEM
+   app.css
+   hero.css, dashboard.css and InstructorDashboard.css are separate
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #5146a5;
+  --primary-dark: #40358e;
+  --primary-light: #f0efff;
+  --blue: #3974e8;
+  --text: #151b35;
+  --text-light: #68738a;
+  --border: #e8eaf2;
+  --background: #f8f9fd;
+  --white: #ffffff;
+  --success: #15803d;
+  --success-bg: #e2f8eb;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --warning: #d97706;
+  --warning-bg: #fff7e6;
+  --shadow: 0 5px 20px rgba(40, 40, 90, 0.06);
+  --radius: 12px;
+  --font: 'Plus Jakarta Sans', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--text);
+  background: var(--white);
+  font-family: var(--font);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  overflow-wrap: break-word;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* =========================================
+   NAVIGATION - CORRECTED CENTER ALIGNMENT
+========================================= */
+
+nav,
+.navbar {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar .logo {
+  position: relative;
+  z-index: 2;
+  color: var(--primary);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.navbar .nav-links {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 38px;
+  white-space: nowrap;
+}
+
+.navbar .nav-links a {
+  color: #59647b;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navbar .nav-links a:hover {
+  color: var(--primary);
+}
+
+.navbar .nav-links button {
+  min-height: 40px;
+  padding: 0 17px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.navbar .nav-links button:hover {
+  background: var(--primary-dark);
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    min-height: 70px;
+    padding: 0 18px;
+  }
+
+  .navbar .logo {
+    font-size: 22px;
+  }
+
+  .navbar .nav-links {
+    position: static;
+    transform: none;
+    display: flex;
+    gap: 17px;
+    margin-left: auto;
+    font-size: 11px;
+  }
+
+  .navbar .nav-links a {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar {
+    padding: 0 10px;
+  }
+
+  .navbar .nav-links {
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   COMMON BUTTONS
+========================================= */
+
+.edvia-btn,
+.primary-btn,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 1px solid var(--primary);
+  border-radius: 9px;
+  background: linear-gradient(120deg, var(--primary), var(--blue));
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.edvia-btn:hover,
+.primary-btn:hover,
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(81, 70, 165, 0.2);
+}
+
+.secondary-btn,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid #d6dbea;
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.secondary-btn:hover,
+.btn-secondary:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.danger-btn,
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.danger-btn:hover,
+.btn-danger:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(81, 70, 165, 0.25);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   COMMON PAGE LAYOUT
+========================================= */
+
+.page-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 35px 0 55px;
+}
+
+.page-heading {
+  margin-bottom: 28px;
+}
+
+.page-heading h1 {
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.page-heading p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.section-title {
+  margin: 0 0 18px;
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.content-card {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+/* =========================================
+   AUTHENTICATION - COMMON
+========================================= */
+
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 76px);
+  padding: 45px 20px;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(196, 181, 253, 0.2), transparent 30%),
+    linear-gradient(135deg, #f8f8ff, #eef3ff);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 15px 45px rgba(35, 35, 85, 0.09);
+}
+
+.auth-card h1,
+.auth-card h2 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: 27px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.auth-card > p {
+  margin: 0 0 27px;
+  color: var(--text-light);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.auth-form label {
+  display: block;
+  margin-bottom: 7px;
+  color: #343b54;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.auth-form input,
+.auth-form select {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #dfe2ec;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: var(--text);
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(81, 70, 165, 0.09);
+}
+
+.auth-form button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(120deg, var(--primary), var(--blue));
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.auth-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(81, 70, 165, 0.2);
+}
+
+.auth-switch {
+  margin-top: 22px;
+  color: var(--text-light);
+  font-size: 12px;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+main.edvia-login {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  padding: 55px max(5%, calc((100% - 1160px) / 2));
+  overflow: hidden;
+  background: linear-gradient(135deg, #f8f8ff, #eef3ff);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+.edvia-login * {
+  box-sizing: border-box;
+}
+
+.edvia-login .login-content,
+.edvia-login .login-left {
+  width: 100%;
+  max-width: 530px;
+}
+
+.edvia-login .login-content h1,
+.edvia-login .login-left h1 {
+  margin: 0 0 14px;
+  color: #151b35;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.8px;
+}
+
+.edvia-login .login-content h1 span,
+.edvia-login .login-left h1 span {
+  color: var(--primary);
+}
+
+.edvia-login .login-content > p,
+.edvia-login .login-left > p {
+  margin: 0 0 25px;
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.edvia-login .login-card,
+.edvia-login .login-form-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 34px;
+  border: 1px solid #e7e8f1;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 15px 45px rgba(35, 35, 85, 0.09);
+}
+
+.edvia-login .login-card h2,
+.edvia-login .login-form-card h2 {
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.edvia-login .login-card > p,
+.edvia-login .login-form-card > p {
+  margin: 0 0 24px;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.edvia-login form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.edvia-login form label {
+  display: block;
+  margin-bottom: 7px;
+  color: #343b54;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.edvia-login form input,
+.edvia-login form select {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #dfe2ec;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: var(--text);
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.edvia-login form input:focus,
+.edvia-login form select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(81, 70, 165, 0.09);
+}
+
+.edvia-login form button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #5146a5, #3974e8);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.edvia-login form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(81, 70, 165, 0.2);
+}
+
+.edvia-login .login-footer {
+  margin-top: 22px;
+  color: var(--text-light);
+  font-size: 12px;
+  text-align: center;
+}
+
+.edvia-login .login-footer a {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.edvia-login .login-footer a:hover {
+  text-decoration: underline;
+}
+
+/* LOGIN LEARNING VISUAL */
+
+.edvia-login .login-learning-card {
+  width: 100%;
+  max-width: 470px;
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #eeeaff, #e4edff);
+  box-shadow: 0 15px 35px rgba(55, 50, 130, 0.09);
+}
+
+.edvia-login .login-learning-card h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.edvia-login .login-learning-card p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.edvia-login .login-decoration {
+  position: absolute;
+  z-index: 0;
+  width: 230px;
+  height: 230px;
+  right: -85px;
+  bottom: -100px;
+  border-radius: 50%;
+  background: rgba(81, 70, 165, 0.08);
+  pointer-events: none;
+}
+
+/* =========================================
+   SIGNUP PAGE
+========================================= */
+
+.edvia-signup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 76px);
+  padding: 45px 20px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(196, 181, 253, 0.2), transparent 30%),
+    linear-gradient(135deg, #f8f8ff, #eef3ff);
+  font-family: var(--font);
+}
+
+.edvia-signup .signup-card {
+  width: 100%;
+  max-width: 490px;
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 15px 45px rgba(35, 35, 85, 0.09);
+}
+
+.edvia-signup h1 {
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.edvia-signup > p,
+.edvia-signup .signup-subtitle {
+  margin: 0 0 25px;
+  color: var(--text-light);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.edvia-signup form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.edvia-signup label {
+  display: block;
+  margin-bottom: 7px;
+  color: #343b54;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.edvia-signup input,
+.edvia-signup select {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #dfe2ec;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.edvia-signup input:focus,
+.edvia-signup select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(81, 70, 165, 0.09);
+}
+
+.edvia-signup form button {
+  min-height: 48px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(120deg, var(--primary), var(--blue));
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.edvia-signup form button:hover {
+  background: linear-gradient(120deg, var(--primary-dark), #2563eb);
+}
+
+.edvia-signup .signup-footer {
+  margin-top: 22px;
+  color: var(--text-light);
+  font-size: 12px;
+  text-align: center;
+}
+
+.edvia-signup .signup-footer a {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* =========================================
+   LOGIN ROLE SELECTION
+========================================= */
+
+.login-role-selection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin: 18px 0;
+}
+
+.login-role-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px;
+  border: 1px solid #dfe2ec;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #4b536a;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.login-role-option:hover,
+.login-role-option.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.login-role-option input {
+  width: auto;
+  min-height: auto;
+  accent-color: var(--primary);
+}
+
+/* =========================================
+   COMMON DASHBOARD STYLES
+========================================= */
+
+.dashboard-page,
+.edvia-dashboard {
+  min-height: calc(100vh - 76px);
+  padding: 35px 24px 45px;
+  background: #f7f8fd;
+}
+
+.dashboard-container,
+.edvia-dashboard-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-header,
+.edvia-dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.dashboard-header h1,
+.edvia-dashboard-header h1 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.dashboard-header p,
+.edvia-dashboard-header p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.dashboard-stats,
+.edvia-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.dashboard-stat-card,
+.edvia-stat-card {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.dashboard-stat-card span,
+.edvia-stat-card span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text-light);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-stat-card h3,
+.edvia-stat-card h3 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 29px;
+  font-weight: 800;
+}
+
+/* =========================================
+   STUDENT COURSE CARDS
+========================================= */
+
+.student-course-grid,
+.edvia-student-course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.student-course-card,
+.edvia-student-course-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-course-card:hover,
+.edvia-student-course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(40, 40, 90, 0.1);
+}
+
+.student-course-card img,
+.edvia-student-course-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.student-course-card-content,
+.edvia-student-course-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 19px;
+}
+
+.student-course-card h3,
+.edvia-student-course-card h3 {
+  margin: 12px 0 8px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.student-course-card p,
+.edvia-student-course-card p {
+  margin: 0 0 15px;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.student-course-card button,
+.edvia-student-course-card button {
+  width: 100%;
+  min-height: 43px;
+  margin-top: auto;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.student-course-card button:hover,
+.edvia-student-course-card button:hover {
+  background: var(--primary-dark);
+}
+
+/* =========================================
+   COURSE DETAILS
+========================================= */
+
+.course-details-page {
+  min-height: calc(100vh - 76px);
+  padding: 35px 24px 55px;
+  background: #f8f9fd;
+}
+
+.course-details-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.course-details-header {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 35px;
+  margin-bottom: 35px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.course-details-header h1 {
+  margin: 0 0 13px;
+  color: var(--text);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.course-details-header p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.course-details-header img {
+  width: 100%;
+  max-height: 260px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.course-details-section {
+  margin-top: 28px;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.course-details-section h2 {
+  margin: 0 0 18px;
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.course-lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.course-lesson-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.course-lesson-item h3 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.course-lesson-item p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.course-lesson-item a {
+  flex-shrink: 0;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.course-video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111827;
+}
+
+.course-video-container iframe,
+.course-video-container video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* =========================================
+   FORMS - COMMON
+========================================= */
+
+.edvia-form,
+.course-form,
+.instructor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.edvia-form label,
+.course-form label,
+.instructor-form label {
+  display: block;
+  margin-bottom: 7px;
+  color: #343b54;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.edvia-form input,
+.edvia-form select,
+.edvia-form textarea,
+.course-form input,
+.course-form select,
+.course-form textarea,
+.instructor-form input,
+.instructor-form select,
+.instructor-form textarea {
+  width: 100%;
+  min-height: 45px;
+  padding: 11px 13px;
+  border: 1px solid #dfe2ec;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edvia-form textarea,
+.course-form textarea,
+.instructor-form textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.edvia-form input:focus,
+.edvia-form select:focus,
+.edvia-form textarea:focus,
+.course-form input:focus,
+.course-form select:focus,
+.course-form textarea:focus,
+.instructor-form input:focus,
+.instructor-form select:focus,
+.instructor-form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(81, 70, 165, 0.08);
+}
+
+.edvia-form button,
+.course-form button,
+.instructor-form button {
+  min-height: 45px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.edvia-form button:hover,
+.course-form button:hover,
+.instructor-form button:hover {
+  background: var(--primary-dark);
+}
+
+/* =========================================
+   COURSE CREATION / EDITING
+========================================= */
+
+.edvia-course-form-page {
+  min-height: calc(100vh - 76px);
+  padding: 35px 20px 55px;
+  background: #f8f9fd;
+}
+
+.edvia-course-form-container {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.edvia-course-form-container h1 {
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.edvia-course-form-container > p {
+  margin: 0 0 25px;
+  color: var(--text-light);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.edvia-course-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.edvia-course-form label {
+  display: block;
+  margin-bottom: 7px;
+  color: #343b54;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.edvia-course-form input,
+.edvia-course-form select,
+.edvia-course-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #dfe2ec;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+}
+
+.edvia-course-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.edvia-course-form input:focus,
+.edvia-course-form select:focus,
+.edvia-course-form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(81, 70, 165, 0.08);
+}
+
+.edvia-course-form button {
+  min-height: 47px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(120deg, var(--primary), var(--blue));
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* =========================================
+   LESSONS AND ASSIGNMENTS
+========================================= */
+
+.edvia-lesson-card,
+.edvia-assignment-card {
+  margin-bottom: 15px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.edvia-lesson-card h3,
+.edvia-assignment-card h3 {
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.edvia-lesson-card p,
+.edvia-assignment-card p {
+  margin: 0 0 12px;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.edvia-assignment-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #e8efff;
+  color: #3159b7;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.edvia-assignment-status.completed {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.edvia-assignment-status.pending {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+/* =========================================
+   CERTIFICATES
+========================================= */
+
+.edvia-certificate-page {
+  min-height: calc(100vh - 76px);
+  padding: 35px 20px 55px;
+  background: #f8f9fd;
+}
+
+.edvia-certificate-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.edvia-certificate-card {
+  position: relative;
+  padding: 45px 35px;
+  border: 8px double #c5bce9;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(40, 40, 90, 0.08);
+}
+
+.edvia-certificate-card h1 {
+  margin: 0 0 12px;
+  color: var(--primary);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.edvia-certificate-card p {
+  color: var(--text-light);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.edvia-certificate-card h2 {
+  margin: 22px 0;
+  color: var(--text);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.edvia-certificate-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.edvia-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.edvia-table,
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.edvia-table th,
+.edvia-table td,
+.dashboard-table th,
+.dashboard-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #edf0f6;
+  color: #505b72;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.edvia-table th,
+.dashboard-table th {
+  background: #f7f7fc;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.edvia-table tr:last-child td,
+.dashboard-table tr:last-child td {
+  border-bottom: none;
+}
+
+.edvia-table tbody tr:hover,
+.dashboard-table tbody tr:hover {
+  background: #fafaff;
+}
+
+/* =========================================
+   ALERTS AND STATUS MESSAGES
+========================================= */
+
+.edvia-alert,
+.alert {
+  width: 100%;
+  margin: 12px 0;
+  padding: 13px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.edvia-alert-success,
+.alert-success {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.edvia-alert-error,
+.alert-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.edvia-alert-warning,
+.alert-warning {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #a16207;
+}
+
+.edvia-alert-info,
+.alert-info {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.edvia-empty-state {
+  padding: 40px 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 13px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.edvia-empty-state h3 {
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.edvia-empty-state p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   PAYMENT PAGE
+========================================= */
+
+.edvia-payment-page {
+  min-height: calc(100vh - 76px);
+  padding: 45px 20px 60px;
+  background: linear-gradient(135deg, #f8f8ff, #eef3ff);
+}
+
+.edvia-payment-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.edvia-payment-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.edvia-payment-heading h1 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.edvia-payment-heading p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.edvia-payment-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 12px 35px rgba(40, 40, 90, 0.08);
+}
+
+.edvia-payment-course {
+  min-width: 0;
+}
+
+.edvia-payment-course img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  margin-bottom: 18px;
+  border-radius: 11px;
+  object-fit: cover;
+}
+
+.edvia-payment-course h2 {
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.edvia-payment-course p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.edvia-payment-summary {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fafaff;
+}
+
+.edvia-payment-summary h3 {
+  margin: 0 0 20px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.edvia-payment-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.edvia-payment-row strong {
+  color: var(--text);
+}
+
+.edvia-payment-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.edvia-payment-total strong {
+  color: var(--primary);
+  font-size: 23px;
+}
+
+.edvia-payment-button {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(120deg, var(--primary), var(--blue));
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.edvia-payment-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(81, 70, 165, 0.2);
+}
+
+.edvia-payment-note {
+  margin: 14px 0 0;
+  color: #8a93a7;
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* =========================================
+   FREE AND PAID COURSE LABELS
+========================================= */
+
+.edvia-free-label,
+.edvia-paid-label,
+.course-price-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 6px 11px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.edvia-free-label,
+.course-price-label.free {
+  background: #e2f8eb;
+  color: #15803d;
+}
+
+.edvia-paid-label,
+.course-price-label.paid {
+  background: #fff2d6;
+  color: #a16207;
+}
+
+/* =========================================
+   AI COURSE GENERATOR
+========================================= */
+
+.ai-generator-page {
+  min-height: calc(100vh - 76px);
+  padding: 40px 20px 60px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(196, 181, 253, 0.2), transparent 30%),
+    linear-gradient(135deg, #f8f8ff, #f0f4ff);
+  font-family: var(--font);
+}
+
+.ai-generator-container {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 12px 35px rgba(40, 40, 90, 0.07);
+}
+
+.ai-generator-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.ai-generator-heading h1 {
+  margin: 0 0 11px;
+  color: var(--text);
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.ai-generator-heading p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: var(--text-light);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ai-generator-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.ai-generator-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #343b54;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ai-generator-form input,
+.ai-generator-form select,
+.ai-generator-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #dfe2ec;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.ai-generator-form textarea {
+  min-height: 115px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.ai-generator-form input:focus,
+.ai-generator-form select:focus,
+.ai-generator-form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(81, 70, 165, 0.08);
+}
+
+.ai-generator-form button {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 49px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(120deg, var(--primary), var(--blue));
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.ai-generator-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(81, 70, 165, 0.2);
+}
+
+.ai-generator-form button:disabled {
+  transform: none;
+  box-shadow: none;
+}
+
+.ai-generator-error,
+.ai-generator-success {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 13px 15px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ai-generator-error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.ai-generator-success {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+/* AI GENERATED CONTENT */
+
+.ai-generated-content {
+  margin-top: 28px;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #fafaff;
+}
+
+.ai-generated-content h2 {
+  margin: 0 0 17px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.ai-generated-content h3 {
+  margin: 18px 0 8px;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ai-generated-content p,
+.ai-generated-content li {
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.ai-generated-content ul,
+.ai-generated-content ol {
+  padding-left: 22px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer:not(.edvia-footer):not(.edvia-dash-footer) {
+  width: 100%;
+  padding: 20px;
+  background: #11162d;
+  color: #c5c9d8;
+  font-size: 11px;
+  text-align: center;
+}
+
+.edvia-app-footer {
+  width: 100%;
+  padding: 22px 15px;
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+  color: #8a93a7;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* =========================================
+   LOADING STATES
+========================================= */
+
+.edvia-loading,
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  padding: 25px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.edvia-spinner {
+  width: 27px;
+  height: 27px;
+  margin-right: 12px;
+  border: 3px solid #e7e5f5;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: edvia-spin 0.8s linear infinite;
+}
+
+@keyframes edvia-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 950px) {
+  .navbar-links {
+    gap: 15px;
+  }
+
+  .edvia-login {
+    gap: 30px;
+    padding-right: 4%;
+    padding-left: 4%;
+  }
+
+  .student-course-grid,
+  .edvia-student-course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .course-details-header {
+    gap: 22px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .navbar-container {
+    width: calc(100% - 30px);
+  }
+
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-logo,
+  .logo {
+    font-size: 22px;
+  }
+
+  .navbar-actions {
+    gap: 7px;
+  }
+
+  .navbar button,
+  .navbar-actions button {
+    min-height: 37px;
+    padding: 0 11px;
+    font-size: 11px;
+  }
+
+  .page-container {
+    width: calc(100% - 30px);
+    padding-top: 25px;
+  }
+
+  .dashboard-page,
+  .edvia-dashboard {
+    padding: 25px 15px 35px;
+  }
+
+  .dashboard-header h1,
+  .edvia-dashboard-header h1 {
+    font-size: 24px;
+  }
+
+  .dashboard-stats,
+  .edvia-dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  main.edvia-login {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 35px 20px;
+  }
+
+  .edvia-login .login-content,
+  .edvia-login .login-left {
+    max-width: 100%;
+  }
+
+  .edvia-login .login-card,
+  .edvia-login .login-form-card {
+    max-width: 100%;
+    padding: 25px;
+  }
+
+  .edvia-login .login-learning-card {
+    max-width: 100%;
+  }
+
+  .edvia-signup .signup-card,
+  .auth-card {
+    padding: 25px 20px;
+  }
+
+  .student-course-grid,
+  .edvia-student-course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .edvia-course-form-container {
+    padding: 23px 18px;
+  }
+
+  .course-details-page {
+    padding: 25px 15px 40px;
+  }
+
+  .course-details-header {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .course-details-header h1 {
+    font-size: 25px;
+  }
+
+  .course-lesson-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .edvia-payment-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .ai-generator-container {
+    padding: 25px 18px;
+  }
+
+  .ai-generator-heading h1 {
+    font-size: 24px;
+  }
+
+  .ai-generator-form {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-generator-form button {
+    grid-column: auto;
+  }
+
+  .edvia-certificate-card {
+    padding: 30px 17px;
+    border-width: 5px;
+  }
+
+  .edvia-certificate-card h1 {
+    font-size: 24px;
+  }
+
+  .edvia-certificate-card h2 {
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - SMALL MOBILE
+========================================= */
+
+@media (max-width: 390px) {
+  .login-role-selection {
+    grid-template-columns: 1fr;
+  }
+
+  .edvia-payment-summary {
+    padding: 16px;
+  }
+
+  .edvia-payment-heading h1 {
+    font-size: 25px;
+  }
+}
+
+/* =========================================
+   PRINT - CERTIFICATES
+========================================= */
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  nav,
+  .navbar,
+  footer,
+  .edvia-certificate-actions,
+  .no-print {
+    display: none !important;
+  }
+
+  .edvia-certificate-page {
+    min-height: auto;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .edvia-certificate-container {
+    max-width: none;
+  }
+
+  .edvia-certificate-card {
+    border: 8px double #c5bce9;
+    box-shadow: none;
+    page-break-inside: avoid;
+  }
+}
+
+/* =========================================
+   EDVIA - PREMIUM LIGHT LOGIN & SIGNUP THEME
+========================================= */
+
+.edvia-login,
+.edvia-signup {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow: hidden;
+}
+
+.edvia-login *,
+.edvia-signup * {
+  box-sizing: border-box;
+}
+
+/* LEFT FORM PANEL */
+
+.edvia-login-panel,
+.edvia-signup-panel {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 65px;
+  background: #ffffff;
+}
+
+.edvia-login-form-area,
+.edvia-signup-form-area {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+/* BRAND */
+
+.edvia-login-brand,
+.edvia-signup-brand {
+  display: inline-block;
+  margin-bottom: 38px;
+  color: #34356f;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+}
+
+.edvia-login-brand span,
+.edvia-signup-brand span {
+  color: #8b79e8;
+}
+
+/* HEADINGS */
+
+.edvia-login-heading,
+.edvia-signup-heading {
+  margin-bottom: 29px;
+}
+
+.edvia-login-eyebrow,
+.edvia-signup-eyebrow {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: #8172cc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.edvia-login-heading h1,
+.edvia-signup-heading h1 {
+  margin: 0 0 14px;
+  color: #242849;
+  font-size: 35px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -1.3px;
+}
+
+.edvia-login-heading h1 span,
+.edvia-signup-heading h1 span {
+  color: #8172cc;
+}
+
+.edvia-login-heading p,
+.edvia-signup-heading p {
+  margin: 0;
+  color: #858ba1;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* LOGIN ROLE SELECTOR */
+
+.edvia-login-role-section {
+  margin-bottom: 22px;
+}
+
+.edvia-login-role-title {
+  display: block;
+  margin-bottom: 10px;
+  color: #343957;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.edvia-login-role-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.edvia-login-role-option {
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #ecebf5;
+  border-radius: 12px;
+  background: #fbfaff;
+  color: #777d96;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.edvia-login-role-option:hover {
+  border-color: #c9c1f0;
+  background: #f7f5ff;
+}
+
+.edvia-login-role-option.active {
+  border: 1px solid #a99be9;
+  background: #f1eeff;
+  color: #6657b5;
+  box-shadow: 0 3px 12px rgba(129, 114, 204, 0.08);
+}
+
+.edvia-role-icon {
+  font-size: 20px;
+}
+
+/* FORM */
+
+.edvia-login-form,
+.edvia-signup-form {
+  width: 100%;
+}
+
+.edvia-login-field,
+.edvia-signup-field {
+  margin-bottom: 17px;
+}
+
+.edvia-login-field label,
+.edvia-signup-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #343957;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.edvia-login-field input,
+.edvia-signup-field input,
+.edvia-signup-field select {
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  border: 1px solid #e9eaf2;
+  border-radius: 9px;
+  outline: none;
+  background: #fcfcff;
+  color: #303653;
+  font-family: inherit;
+  font-size: 12px;
+  transition: all 0.25s ease;
+}
+
+.edvia-login-field input:hover,
+.edvia-signup-field input:hover,
+.edvia-signup-field select:hover {
+  border-color: #d4cdef;
+}
+
+.edvia-login-field input:focus,
+.edvia-signup-field input:focus,
+.edvia-signup-field select:focus {
+  border-color: #9b8be1;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(155, 139, 225, 0.12);
+}
+
+.edvia-login-field input::placeholder,
+.edvia-signup-field input::placeholder {
+  color: #adb1c1;
+}
+
+/* PASSWORD LABEL */
+
+.edvia-login-password-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.edvia-login-password-label label {
+  margin-bottom: 0;
+}
+
+.edvia-login-password-label a {
+  color: #8172cc;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.edvia-login-password-label a:hover {
+  color: #6253b4;
+}
+
+/* MESSAGES */
+
+.edvia-login-error,
+.edvia-signup-error,
+.edvia-signup-success {
+  margin: 12px 0;
+  padding: 11px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.edvia-login-error,
+.edvia-signup-error {
+  border: 1px solid #f8dada;
+  background: #fff5f5;
+  color: #cf4545;
+}
+
+.edvia-signup-success {
+  border: 1px solid #d1efdd;
+  background: #f1fbf5;
+  color: #26834d;
+}
+
+/* SUBMIT BUTTONS */
+
+.edvia-login-submit,
+.edvia-signup-submit {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #8272d1, #7398e8);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(130, 114, 209, 0.17);
+  transition: all 0.25s ease;
+}
+
+.edvia-login-submit:hover,
+.edvia-signup-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(130, 114, 209, 0.25);
+}
+
+.edvia-login-submit:disabled,
+.edvia-signup-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.edvia-login-submit span,
+.edvia-signup-submit span {
+  font-size: 19px;
+}
+
+/* FOOTER */
+
+.edvia-login-signup,
+.edvia-signup-login {
+  margin: 22px 0 0;
+  color: #858ba1;
+  font-size: 12px;
+  text-align: center;
+}
+
+.edvia-login-signup a,
+.edvia-signup-login a {
+  color: #7566c2;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.edvia-login-signup a:hover,
+.edvia-signup-login a:hover {
+  color: #5545a5;
+}
+
+.edvia-login-copyright,
+.edvia-signup-copyright {
+  margin-top: 32px;
+  color: #b0b3c1;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* =========================================
+   RIGHT VISUAL PANEL - PREMIUM PURPLE GLOW
+========================================= */
+
+.edvia-login-visual,
+.edvia-signup-visual {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 65px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 255, 255, 0.65),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(190, 145, 255, 0.65),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 15% 85%,
+      rgba(132, 91, 220, 0.30),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #e9ddff 0%,
+      #c8a9f5 45%,
+      #e7cafa 100%
+    );
+  color: #34205e;
+}
+
+/* PREMIUM GLOW EFFECTS */
+
+.edvia-login-visual::before,
+.edvia-signup-visual::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  top: -130px;
+  right: -100px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+.edvia-login-visual::after,
+.edvia-signup-visual::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  bottom: -130px;
+  left: -100px;
+  border-radius: 50%;
+  background: rgba(112, 65, 190, 0.25);
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+.edvia-login-visual-content,
+.edvia-signup-visual-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 450px;
+}
+
+/* TAGS */
+
+.edvia-login-visual-tag,
+.edvia-signup-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 27px;
+  padding: 10px 15px;
+  border: 1px solid rgba(141, 128, 207, 0.16);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.65);
+  color: #7568b3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  box-shadow: 0 3px 12px rgba(70, 70, 120, 0.04);
+}
+
+.edvia-login-visual-tag span,
+.edvia-signup-tag span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8bceac;
+  box-shadow: 0 0 8px rgba(139, 206, 172, 0.5);
+}
+
+/* RIGHT SIDE HEADINGS */
+
+.edvia-login-visual-content h2,
+.edvia-signup-visual-content h2 {
+  margin: 0 0 21px;
+  color: #30365e;
+  font-size: 43px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -1.6px;
+}
+
+.edvia-login-visual-content h2 span,
+.edvia-signup-visual-content h2 span {
+  color: #6f50b8;
+}
+
+.edvia-login-visual-content > p,
+.edvia-signup-visual-content > p {
+  max-width: 400px;
+  margin: 0;
+  color: #655b83;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* LOGIN FEATURE CARD */
+
+.edvia-login-visual-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 42px;
+  padding: 21px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 30px rgba(95, 91, 155, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.edvia-login-card-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e7e0ff, #e1ebff);
+  color: #7566c2;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.edvia-login-visual-card strong,
+.edvia-login-visual-card span {
+  display: block;
+}
+
+.edvia-login-visual-card strong {
+  margin-bottom: 5px;
+  color: #3c4169;
+  font-size: 13px;
+}
+
+.edvia-login-visual-card span {
+  color: #9298ad;
+  font-size: 11px;
+}
+
+/* SIGNUP BENEFITS */
+
+.edvia-signup-benefits {
+  display: grid;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.edvia-signup-benefit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 5px 18px rgba(95, 91, 155, 0.045);
+  backdrop-filter: blur(10px);
+}
+
+.edvia-signup-number {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #e8e2ff, #e4edff);
+  color: #7566c2;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.edvia-signup-benefit strong,
+.edvia-signup-benefit span {
+  display: block;
+}
+
+.edvia-signup-benefit strong {
+  margin-bottom: 5px;
+  color: #41466b;
+  font-size: 12px;
+}
+
+.edvia-signup-benefit span {
+  color: #9298ad;
+  font-size: 10px;
+}
+
+/* SOFT DECORATIVE SHAPES */
+
+.edvia-login-decoration,
+.edvia-signup-decoration {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.edvia-login-decoration-one,
+.edvia-signup-decoration-one {
+  width: 350px;
+  height: 350px;
+  top: -160px;
+  right: -120px;
+  border: 1px solid rgba(156, 139, 218, 0.14);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.edvia-login-decoration-two,
+.edvia-signup-decoration-two {
+  width: 300px;
+  height: 300px;
+  bottom: -150px;
+  left: -100px;
+  border: 1px solid rgba(156, 139, 218, 0.13);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .edvia-login,
+  .edvia-signup {
+    grid-template-columns: 1fr 0.9fr;
+  }
+
+  .edvia-login-panel,
+  .edvia-signup-panel {
+    padding: 35px 30px;
+  }
+
+  .edvia-login-visual,
+  .edvia-signup-visual {
+    padding: 35px;
+  }
+
+  .edvia-login-visual-content h2,
+  .edvia-signup-visual-content h2 {
+    font-size: 34px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .edvia-login,
+  .edvia-signup {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .edvia-login-panel,
+  .edvia-signup-panel {
+    min-height: 100vh;
+    padding: 35px 24px;
+    background: #ffffff;
+  }
+
+  .edvia-login-form-area,
+  .edvia-signup-form-area {
+    max-width: 480px;
+  }
+
+  .edvia-login-brand,
+  .edvia-signup-brand {
+    margin-bottom: 30px;
+  }
+
+  .edvia-login-heading h1,
+  .edvia-signup-heading h1 {
+    font-size: 29px;
+  }
+
+  .edvia-login-visual,
+  .edvia-signup-visual {
+    display: none;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .edvia-login-panel,
+  .edvia-signup-panel {
+    padding: 28px 18px;
+  }
+
+  .edvia-login-role-options {
+    gap: 6px;
+  }
+
+  .edvia-login-role-option {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   EDVIA - PREMIUM PURPLE LOGIN & SIGNUP
+========================================= */
+
+/* PREMIUM GLASS FORM CARDS */
+
+.edvia-login .login-card,
+.edvia-login .login-form-card,
+.edvia-signup .signup-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 22px;
+  box-shadow: 0 15px 50px rgba(73, 35, 145, 0.18);
+}
+
+/* PURPLE GRADIENT BUTTONS */
+
+.edvia-login form button,
+.edvia-signup form button,
+.edvia-login-submit,
+.edvia-signup-submit {
+  background: linear-gradient(
+    135deg,
+    #7942d5,
+    #5425a8,
+    #923eea
+  ) !important;
+  color: #ffffff;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.edvia-login form button:hover,
+.edvia-signup form button:hover,
+.edvia-login-submit:hover,
+.edvia-signup-submit:hover {
+  box-shadow: 0 6px 22px rgba(121, 66, 213, 0.4);
+  transform: translateY(-2px);
+}
+
+/* PURPLE FORM FOCUS */
+
+.edvia-login form input:focus,
+.edvia-signup form input:focus,
+.edvia-signup form select:focus {
+  border-color: #7942d5;
+  box-shadow: 0 0 0 3px rgba(121, 66, 213, 0.13);
+}
+
+/* =========================================
+   EDVIA - SIMPLE & ELEGANT SIGNUP PAGE
+========================================= */
+
+.edvia-signup {
+  min-height: 100vh;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  background: #f8f7fc;
+}
+
+/* Hide right-side visual box */
+
+.edvia-signup-visual {
+  display: none !important;
+}
+
+/* Center the signup form */
+
+.edvia-signup-panel {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: transparent;
+}
+
+/* Signup card */
+
+.edvia-signup .signup-card {
+  width: 100%;
+  max-width: 460px;
+  margin: auto;
+  padding: 38px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #eee9f8;
+  box-shadow: 0 12px 40px rgba(81, 70, 165, 0.10);
+}
+
+@media (max-width: 600px) {
+  .edvia-signup .signup-card {
+    padding: 25px 20px;
+  }
+}
+
+
+
+/* =========================================
+   EDVIA LOGIN - SOFT SAGE & IVORY THEME
+========================================= */
+
+main.edvia-login {
+  background: #F8F7F2 !important;
+  color: #303B36 !important;
+}
+
+/* Left panel */
+
+.edvia-login-panel {
+  background: #FFFFFF !important;
+}
+
+.edvia-login-brand {
+  color: #496B5C !important;
+}
+
+.edvia-login-brand span {
+  color: #8DA99A !important;
+}
+
+/* Heading */
+
+.edvia-login-heading h1 {
+  color: #303B36 !important;
+}
+
+.edvia-login-heading h1 span {
+  color: #789889 !important;
+}
+
+.edvia-login-eyebrow {
+  color: #789889 !important;
+}
+
+/* Role selection */
+
+.edvia-login-role-option {
+  background: #FAFBF9 !important;
+  border-color: #E1E9E3 !important;
+  color: #68776D !important;
+}
+
+.edvia-login-role-option:hover,
+.edvia-login-role-option.active {
+  background: #E8F0EA !important;
+  border-color: #91AA99 !important;
+  color: #496B5C !important;
+  box-shadow: none !important;
+}
+
+/* Input fields */
+
+.edvia-login-field label,
+.edvia-login-role-title {
+  color: #45564B !important;
+}
+
+.edvia-login-field input {
+  background: #FCFDFB !important;
+  border-color: #E0E7E1 !important;
+  color: #303B36 !important;
+}
+
+.edvia-login-field input:focus {
+  border-color: #8DA99A !important;
+  box-shadow: 0 0 0 3px rgba(120, 152, 137, 0.12) !important;
+}
+
+/* Forgot password */
+
+.edvia-login-password-label a {
+  color: #668879 !important;
+}
+
+/* Login button */
+
+.edvia-login-submit,
+.edvia-login form button {
+  background: #668879 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 5px 14px rgba(102, 136, 121, 0.16) !important;
+}
+
+.edvia-login-submit:hover,
+.edvia-login form button:hover {
+  background: #526F61 !important;
+  box-shadow: 0 7px 18px rgba(82, 111, 97, 0.20) !important;
+}
+
+/* Signup link */
+
+.edvia-login-signup a {
+  color: #668879 !important;
+}
+
+/* Right visual panel */
+
+.edvia-login-visual {
+  background:
+    radial-gradient(circle at 85% 15%, #FFFFFF 0%, transparent 35%),
+    linear-gradient(135deg, #E8EFE8 0%, #D2E1D5 55%, #C3D8CB 100%) !important;
+  color: #354C40 !important;
+}
+
+/* Decorative glow */
+
+.edvia-login-visual::before {
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+
+.edvia-login-visual::after {
+  background: rgba(120, 152, 137, 0.16) !important;
+}
+
+/* Right panel text */
+
+.edvia-login-visual-content h2 {
+  color: #354C40 !important;
+}
+
+.edvia-login-visual-content h2 span {
+  color: #668879 !important;
+}
+
+.edvia-login-visual-content > p {
+  color: #617568 !important;
+}
+
+/* Right panel tag */
+
+.edvia-login-visual-tag {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border-color: #DCE8DE !important;
+  color: #668879 !important;
+}
+
+/* Feature card */
+
+.edvia-login-visual-card {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 10px 25px rgba(70, 100, 80, 0.07) !important;
+}
+
+.edvia-login-card-icon {
+  background: #E5EEE7 !important;
+  color: #668879 !important;
+}
+
+.edvia-login-visual-card strong {
+  color: #405849 !important;
+}
+
+.edvia-login-visual-card span {
+  color: #829487 !important;
+}
+
+/* Decorations */
+
+.edvia-login-decoration-one,
+.edvia-login-decoration-two {
+  border-color: rgba(102, 136, 121, 0.15) !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .edvia-login-panel {
+    background: #F8F7F2 !important;
+  }
+}
+
+
+
+/* FORGOT PASSWORD LINK */
+.edvia-login .forgot-password,
+.edvia-login a[href*="forgot-password"] {
+  display: block;
+  width: fit-content;
+  margin: 8px 0 18px auto;
+  color: #668879;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: right;
+  transition: color 0.2s ease;
+}
+
+.edvia-login .forgot-password:hover,
+.edvia-login a[href*="forgot-password"]:hover {
+  color: #405F50;
+  text-decoration: underline;
+}
+
+/* FORGOT PASSWORD - LOGIN PAGE */
+.edvia-login .edvia-login-password-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+
+.edvia-login .edvia-login-password-label label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #303B36;
+}
+
+.edvia-login .edvia-login-password-label a {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: #668879;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.edvia-login .edvia-login-password-label a:hover {
+  color: #405F50;
+  text-decoration: underline;
+}
+
+.edvia-login .edvia-login-field input {
+  width: 100%;
+}
+
+
+
+/* =========================================
+   EDVIA - FORGOT PASSWORD PAGE
+========================================= */
+
+.edvia-forgot-page {
+  min-height: 480px;
+  padding: 55px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #F8F7F2;
+}
+
+.edvia-forgot-card {
+  width: 100%;
+  max-width: 490px;
+  padding: 42px 45px;
+  background: #FFFFFF;
+  border: 1px solid #E3E9E2;
+  border-radius: 22px;
+  box-shadow: 0 12px 40px rgba(48, 59, 54, 0.07);
+  text-align: center;
+}
+
+.edvia-forgot-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #E8EFE8;
+  color: #668879;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.edvia-forgot-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #668879;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.edvia-forgot-card h1 {
+  margin: 0 0 12px;
+  color: #303B36;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.edvia-forgot-description {
+  max-width: 350px;
+  margin: 0 auto 30px;
+  color: #7B8580;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.edvia-forgot-form {
+  width: 100%;
+  text-align: left;
+}
+
+.edvia-forgot-field {
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.edvia-forgot-field label {
+  display: block;
+  margin-bottom: 9px;
+  color: #303B36;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.edvia-forgot-field input {
+  display: block;
+  width: 100%;
+  height: 49px;
+  padding: 0 15px;
+  border: 1px solid #DCE5DC;
+  border-radius: 10px;
+  outline: none;
+  background: #FAFBF9;
+  color: #303B36;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: 0.2s ease;
+}
+
+.edvia-forgot-field input:focus {
+  border-color: #668879;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(102, 136, 121, 0.12);
+}
+
+.edvia-forgot-field input::placeholder {
+  color: #A4ADA7;
+}
+
+.edvia-forgot-button {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #668879;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.edvia-forgot-button:hover {
+  background: #506F60;
+  transform: translateY(-1px);
+}
+
+.edvia-forgot-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.edvia-forgot-success,
+.edvia-forgot-error {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.edvia-forgot-success {
+  background: #E8F2E9;
+  color: #416B4B;
+}
+
+.edvia-forgot-error {
+  background: #FCEBE8;
+  color: #A3483D;
+}
+
+.edvia-forgot-back {
+  margin-top: 25px;
+}
+
+.edvia-forgot-back a {
+  color: #668879;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.edvia-forgot-back a:hover {
+  color: #405F50;
+}
+
+.edvia-forgot-back a span {
+  margin-right: 5px;
+}
+
+.edvia-forgot-note {
+  margin: 25px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #EDF0EB;
+  color: #9AA49D;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .edvia-forgot-page {
+    padding: 35px 15px;
+  }
+
+  .edvia-forgot-card {
+    padding: 32px 22px;
+  }
+
+  .edvia-forgot-card h1 {
+    font-size: 25px;
+  }
+}
+
+/* =========================================
+   EDVIA - RESET PASSWORD PAGE
+========================================= */
+
+.edvia-reset-page {
+  min-height: 480px;
+  padding: 55px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #F8F7F2;
+}
+
+.edvia-reset-card {
+  width: 100%;
+  max-width: 490px;
+  padding: 42px 45px;
+  background: #FFFFFF;
+  border: 1px solid #E3E9E2;
+  border-radius: 22px;
+  box-shadow: 0 12px 40px rgba(48, 59, 54, 0.07);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.edvia-reset-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #E8EFE8;
+  color: #668879;
+  font-size: 27px;
+}
+
+.edvia-reset-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #668879;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.edvia-reset-card h1 {
+  margin: 0 0 12px;
+  color: #303B36;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.edvia-reset-description {
+  max-width: 350px;
+  margin: 0 auto 28px;
+  color: #7B8580;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.edvia-reset-form {
+  width: 100%;
+  text-align: left;
+}
+
+.edvia-reset-field {
+  width: 100%;
+  margin-bottom: 19px;
+}
+
+.edvia-reset-field label {
+  display: block;
+  margin-bottom: 9px;
+  color: #303B36;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.edvia-reset-field input {
+  display: block;
+  width: 100%;
+  height: 49px;
+  padding: 0 15px;
+  border: 1px solid #DCE5DC;
+  border-radius: 10px;
+  outline: none;
+  background: #FAFBF9;
+  color: #303B36;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: 0.2s ease;
+}
+
+.edvia-reset-field input:focus {
+  border-color: #668879;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(102, 136, 121, 0.12);
+}
+
+.edvia-reset-field input::placeholder {
+  color: #A4ADA7;
+}
+
+.edvia-reset-hint {
+  margin: -5px 0 20px;
+  color: #89958D;
+  font-size: 12px;
+}
+
+.edvia-reset-button {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #668879;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.edvia-reset-button:hover {
+  background: #506F60;
+  transform: translateY(-1px);
+}
+
+.edvia-reset-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.edvia-reset-success,
+.edvia-reset-error {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.edvia-reset-success {
+  background: #E8F2E9;
+  color: #416B4B;
+}
+
+.edvia-reset-success p {
+  margin: 5px 0 0;
+}
+
+.edvia-reset-error {
+  background: #FCEBE8;
+  color: #A3483D;
+}
+
+.edvia-reset-back {
+  margin-top: 25px;
+}
+
+.edvia-reset-back a {
+  color: #668879;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.edvia-reset-back a:hover {
+  color: #405F50;
+}
+
+.edvia-reset-back a span {
+  margin-right: 5px;
+}
+
+.edvia-reset-note {
+  margin: 25px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #EDF0EB;
+  color: #9AA49D;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .edvia-reset-page {
+    padding: 35px 15px;
+  }
+
+  .edvia-reset-card {
+    padding: 32px 22px;
+  }
+
+  .edvia-reset-card h1 {
+    font-size: 25px;
+  }
+}

@@ -1,0 +1,712 @@
+/* =========================================
+   EDVIA STUDENT DASHBOARD
+   SOFT LAVENDER + PEACOCK BLUE THEME
+========================================= */
+
+.edvia-dash-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 40px 24px 20px;
+  background: #F4F1F6;
+  color: #263B50;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.edvia-dash-page *,
+.edvia-dash-page *::before,
+.edvia-dash-page *::after {
+  box-sizing: border-box;
+}
+
+/* WIDER DASHBOARD CONTAINER */
+
+.edvia-dash-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: #263B50;
+}
+
+/* WELCOME HEADER */
+
+.edvia-dash-welcome {
+  display: flex;
+  align-items: center;
+  min-height: 185px;
+  padding: 38px 42px;
+  margin-bottom: 38px;
+  overflow: hidden;
+  border: 1px solid #D1C6DC;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #DFD7E4, #D1E2EB);
+  color: #234653;
+  box-shadow: 0 10px 28px rgba(70, 75, 110, 0.10);
+}
+
+.edvia-dash-eyebrow {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: #0F6B7A;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.edvia-dash-welcome h1 {
+  margin: 0 0 11px;
+  color: #234653;
+  font-size: clamp(25px, 3vw, 35px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.edvia-dash-welcome p {
+  margin: 0;
+  color: #526B7C;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* SECTION HEADINGS */
+
+.edvia-dash-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.edvia-dash-section-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: #0F6B7A;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.edvia-dash-section-heading h2 {
+  margin: 0;
+  color: #174F5B;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.edvia-dash-section-heading p {
+  margin: 8px 0 0;
+  color: #71818D;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.edvia-dash-count {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: 1px solid #B9D1DE;
+  border-radius: 30px;
+  background: #D1E2EB;
+  color: #174F5B;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* STATISTICS */
+
+.edvia-dash-stats-section {
+  margin-bottom: 40px;
+}
+
+.edvia-dash-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.edvia-dash-stat-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  min-width: 0;
+  min-height: 145px;
+  padding: 24px 22px;
+  border: 1px solid #D1E2EB;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 5px 18px rgba(15, 79, 92, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edvia-dash-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #2A9D9B;
+  box-shadow: 0 10px 24px rgba(15, 79, 92, 0.10);
+}
+
+.edvia-dash-stat-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+.edvia-dash-stat-icon svg,
+.edvia-dash-quick-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.edvia-dash-blue-icon {
+  background: #D1E2EB;
+  color: #0F6B7A;
+}
+
+.edvia-dash-yellow-icon {
+  background: #D2DFD2;
+  color: #426B50;
+}
+
+.edvia-dash-stat-card span {
+  display: block;
+  margin: 2px 0 8px;
+  color: #71818D;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.edvia-dash-stat-card h3 {
+  margin: 0;
+  color: #174F5B;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.edvia-dash-stat-card p {
+  margin: 6px 0 0;
+  color: #8999A2;
+  font-size: 11px;
+}
+
+.edvia-dash-average-card {
+  align-items: flex-start;
+}
+
+.edvia-dash-average-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* PROGRESS BARS */
+
+.edvia-dash-progress-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #E5E9E8;
+}
+
+.edvia-dash-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0F6B7A, #2A9D9B);
+  transition: width 0.35s ease;
+}
+
+.edvia-dash-average-progress {
+  max-width: 230px;
+  margin-top: 10px;
+}
+
+/* ASSIGNMENTS AND CERTIFICATES */
+
+.edvia-dash-quick-section {
+  margin-bottom: 42px;
+}
+
+.edvia-dash-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.edvia-dash-quick-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+  padding: 27px;
+  border: 1px solid #DFD7E4;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 5px 18px rgba(15, 79, 92, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edvia-dash-quick-card:hover {
+  transform: translateY(-4px);
+  border-color: #2A9D9B;
+  box-shadow: 0 12px 26px rgba(15, 79, 92, 0.09);
+}
+
+.edvia-dash-quick-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+}
+
+.edvia-dash-quick-blue {
+  background: #D1E2EB;
+  color: #0F6B7A;
+}
+
+.edvia-dash-quick-yellow {
+  background: #D2DFD2;
+  color: #426B50;
+}
+
+.edvia-dash-quick-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.edvia-dash-quick-content h3 {
+  margin: 2px 0 9px;
+  color: #174F5B;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.edvia-dash-quick-content p {
+  min-height: 42px;
+  margin: 0 0 18px;
+  color: #71818D;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.edvia-dash-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 10px 17px;
+  border: 1px solid #0F6B7A;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: #0F6B7A;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.edvia-dash-secondary-button span {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.edvia-dash-secondary-button:hover {
+  transform: translateY(-2px);
+  background: #0A4F5C;
+  border-color: #0A4F5C;
+  color: #FFFFFF;
+}
+
+/* COURSE SECTIONS */
+
+.edvia-dash-courses-section {
+  width: 100%;
+  margin-bottom: 42px;
+}
+
+/* RESPONSIVE COURSE GRID */
+
+.edvia-dash-course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  margin-top: 22px;
+}
+
+/* COURSE CARDS */
+
+.edvia-dash-course-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #D1E2EB;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 5px 18px rgba(15, 79, 92, 0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.edvia-dash-course-card:hover {
+  transform: translateY(-5px);
+  border-color: #2A9D9B;
+  box-shadow: 0 13px 28px rgba(15, 79, 92, 0.11);
+}
+
+/* COURSE THUMBNAILS */
+
+.edvia-dash-course-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #D1E2EB;
+}
+
+.edvia-dash-course-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.edvia-dash-course-card:hover .edvia-dash-course-image img {
+  transform: scale(1.04);
+}
+
+.edvia-dash-course-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0F6B7A, #2A9D9B);
+  color: #FFFFFF;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+/* COURSE INFORMATION */
+
+.edvia-dash-course-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 18px;
+}
+
+.edvia-dash-free-label,
+.edvia-dash-paid-label {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.edvia-dash-free-label {
+  background: #D2DFD2;
+  color: #315C43;
+}
+
+.edvia-dash-paid-label {
+  background: #F4DFD8;
+  color: #98533F;
+}
+
+/* COURSE TITLE - MAXIMUM 2 LINES */
+
+.edvia-dash-course-info h3 {
+  display: -webkit-box;
+  width: 100%;
+  margin: 12px 0 8px;
+  overflow: hidden;
+  color: #174F5B;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* COURSE DESCRIPTION - MAXIMUM 3 LINES */
+
+.edvia-dash-course-description {
+  display: -webkit-box;
+  width: 100%;
+  min-height: 60px;
+  margin: 0 0 13px;
+  overflow: hidden;
+  color: #71818D;
+  font-size: 12px;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* COURSE DETAILS */
+
+.edvia-dash-course-details {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 12px 0;
+  border-top: 1px solid #E8EDF0;
+  border-bottom: 1px solid #E8EDF0;
+}
+
+.edvia-dash-course-details span {
+  color: #71818D;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* LEARNING PROGRESS */
+
+.edvia-dash-course-progress {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.edvia-dash-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+  color: #526C75;
+  font-size: 12px;
+}
+
+.edvia-dash-progress-heading strong {
+  color: #0F6B7A;
+  font-size: 13px;
+}
+
+/* COURSE BUTTON - ALWAYS AT BOTTOM */
+
+.edvia-dash-course-button {
+  width: 100%;
+  min-height: 43px;
+  margin-top: auto;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #0F6B7A, #2A9D9B);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edvia-dash-course-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(110deg, #0A4F5C, #0F6B7A);
+  box-shadow: 0 6px 14px rgba(15, 107, 122, 0.2);
+}
+
+.edvia-dash-course-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* EMPTY STATES AND MESSAGES */
+
+.edvia-dash-empty-state {
+  padding: 40px 20px;
+  border: 1px dashed #C9BBD3;
+  border-radius: 16px;
+  background: #DFD7E4;
+  text-align: center;
+}
+
+.edvia-dash-empty-icon {
+  margin-bottom: 12px;
+  font-size: 34px;
+}
+
+.edvia-dash-empty-state h3 {
+  margin: 0 0 8px;
+  color: #174F5B;
+  font-size: 17px;
+}
+
+.edvia-dash-empty-state p {
+  margin: 0;
+  color: #71818D;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.edvia-dash-message {
+  padding: 20px;
+  border: 1px solid #B9D1DE;
+  border-radius: 12px;
+  background: #D1E2EB;
+  color: #174F5B;
+}
+
+.edvia-dash-error {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border: 1px solid #E8C4B9;
+  border-radius: 10px;
+  background: #F4DFD8;
+  color: #9B3D42;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+.edvia-dash-footer {
+  padding: 25px 10px 10px;
+  border-top: 1px solid #D1C6DC;
+  color: #71818D;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ACCESSIBILITY */
+
+.edvia-dash-page button:focus-visible {
+  outline: 3px solid #2A9D9B;
+  outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .edvia-dash-page {
+    padding: 30px 20px;
+  }
+
+  .edvia-dash-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .edvia-dash-average-card {
+    grid-column: 1 / -1;
+  }
+
+  .edvia-dash-quick-card {
+    padding: 21px;
+  }
+
+  /* Course grid automatically fits 2 cards when space allows */
+  .edvia-dash-course-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .edvia-dash-page {
+    padding: 20px 14px;
+  }
+
+  .edvia-dash-welcome {
+    min-height: 150px;
+    padding: 25px 22px;
+    margin-bottom: 28px;
+  }
+
+  .edvia-dash-welcome h1 {
+    font-size: 24px;
+  }
+
+  .edvia-dash-welcome p {
+    font-size: 13px;
+  }
+
+  .edvia-dash-stats-grid,
+  .edvia-dash-quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Exactly 1 course per row on mobile */
+  .edvia-dash-course-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .edvia-dash-average-card {
+    grid-column: auto;
+  }
+
+  .edvia-dash-stat-card {
+    min-height: 120px;
+    padding: 20px;
+  }
+
+  .edvia-dash-quick-card {
+    padding: 22px;
+  }
+
+  .edvia-dash-section-heading {
+    align-items: flex-start;
+  }
+
+  .edvia-dash-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .edvia-dash-count {
+    font-size: 11px;
+  }
+
+  .edvia-dash-course-info {
+    padding: 16px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .edvia-dash-stat-card {
+    gap: 12px;
+    padding: 17px;
+  }
+
+  .edvia-dash-stat-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .edvia-dash-quick-card {
+    flex-direction: column;
+  }
+}

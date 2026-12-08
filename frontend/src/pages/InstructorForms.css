@@ -1,0 +1,321 @@
+
+/* =========================================
+   EDVIA — INSTRUCTOR FORMS
+   Quiet Luxury | Forest Green + Soft Sage
+========================================= */
+
+.edvia-form-page {
+  --form-forest: #35594B;
+  --form-forest-dark: #294638;
+  --form-sage: #E5EDE5;
+  --form-ivory: #F7F6F0;
+  --form-paper: #FFFFFF;
+  --form-ink: #29362F;
+  --form-muted: #829087;
+  --form-line: #E3E8E0;
+
+  min-height: 100vh;
+  width: 100%;
+  padding: 48px 24px 70px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 10% 5%, #E7EDE3 0, transparent 30%),
+    linear-gradient(135deg, #F7F6F0 0%, #F0F3EC 100%);
+  color: var(--form-ink);
+  font-family: inherit;
+}
+
+.edvia-form-page *,
+.edvia-form-page *::before,
+.edvia-form-page *::after {
+  box-sizing: border-box;
+}
+
+/* Top navigation */
+
+.edvia-form-topbar {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.edvia-form-brand {
+  margin: 0;
+  color: var(--form-forest);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.edvia-form-back {
+  min-height: 43px;
+  padding: 0 19px;
+  border: 1px solid #D7E1D7;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--form-forest);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.edvia-form-back:hover {
+  background: var(--form-sage);
+  border-color: #B9CDBD;
+  transform: translateY(-1px);
+}
+
+/* Main form card */
+
+.edvia-form-card {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 42px 46px;
+  background: var(--form-paper);
+  border: 1px solid rgba(53, 89, 75, 0.09);
+  border-radius: 20px;
+  box-shadow: 0 18px 55px rgba(41, 70, 56, 0.08);
+}
+
+.edvia-form-heading {
+  margin: 0 0 10px;
+  color: var(--form-forest-dark);
+  font-size: 30px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.edvia-form-subtitle {
+  margin: 0 0 32px;
+  color: var(--form-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Form layout */
+
+.edvia-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+
+.edvia-form label {
+  display: block;
+  margin-top: 13px;
+  margin-bottom: 2px;
+  color: #43574A;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.edvia-form input,
+.edvia-form textarea,
+.edvia-form select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 14px 15px;
+  border: 1px solid var(--form-line);
+  border-radius: 10px;
+  outline: none;
+  background: #FCFDFC;
+  color: var(--form-ink);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edvia-form input,
+.edvia-form select {
+  min-height: 49px;
+}
+
+.edvia-form textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.edvia-form input::placeholder,
+.edvia-form textarea::placeholder {
+  color: #A1AAA2;
+  opacity: 1;
+}
+
+.edvia-form input:focus,
+.edvia-form textarea:focus,
+.edvia-form select:focus {
+  border-color: var(--form-forest);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(53, 89, 75, 0.10);
+}
+
+.edvia-form select {
+  cursor: pointer;
+}
+
+/* Action buttons */
+
+.edvia-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 27px;
+}
+
+.edvia-form-primary,
+.edvia-form-secondary {
+  min-height: 48px;
+  padding: 0 25px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.edvia-form-primary {
+  border: 1px solid var(--form-forest);
+  background: var(--form-forest);
+  color: #FFFFFF;
+}
+
+.edvia-form-primary:hover:not(:disabled) {
+  background: var(--form-forest-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(41, 70, 56, 0.15);
+}
+
+.edvia-form-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.edvia-form-secondary {
+  border: 1px solid #DCE4DC;
+  background: #F5F7F3;
+  color: var(--form-forest);
+}
+
+.edvia-form-secondary:hover {
+  background: var(--form-sage);
+  border-color: #C5D4C7;
+}
+
+/* Feedback messages */
+
+.edvia-form-success,
+.edvia-form-error {
+  width: 100%;
+  padding: 13px 15px;
+  margin: 0 0 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.edvia-form-success {
+  border: 1px solid #C9DFCE;
+  background: #EFF7F0;
+  color: #2E6740;
+}
+
+.edvia-form-error {
+  border: 1px solid #EACBC6;
+  background: #FFF2F0;
+  color: #A43F35;
+}
+
+/* Loading and error screens */
+
+.edvia-form-status {
+  width: 100%;
+  max-width: 760px;
+  margin: 65px auto;
+  padding: 45px 30px;
+  border: 1px solid var(--form-line);
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 15px 40px rgba(41, 70, 56, 0.07);
+  text-align: center;
+}
+
+.edvia-form-status h2 {
+  margin: 0 0 12px;
+  color: var(--form-forest-dark);
+  font-size: 24px;
+}
+
+.edvia-form-status p {
+  margin: 0 0 20px;
+  color: var(--form-muted);
+  line-height: 1.7;
+}
+
+.edvia-form-status button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 9px;
+  background: var(--form-forest);
+  color: #FFFFFF;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  .edvia-form-page {
+    padding: 25px 15px 45px;
+  }
+
+  .edvia-form-topbar {
+    margin-bottom: 24px;
+  }
+
+  .edvia-form-brand {
+    font-size: 23px;
+  }
+
+  .edvia-form-back {
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .edvia-form-card {
+    padding: 28px 20px;
+    border-radius: 15px;
+  }
+
+  .edvia-form-heading {
+    font-size: 25px;
+  }
+
+  .edvia-form-subtitle {
+    margin-bottom: 23px;
+  }
+
+  .edvia-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .edvia-form-primary,
+  .edvia-form-secondary {
+    width: 100%;
+  }
+}
