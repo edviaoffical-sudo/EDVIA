@@ -26,7 +26,7 @@ function StudentQuiz() {
         }
 
         const response = await fetch(
-          `http://localhost:5000/api/quizzes/${id}`,
+          `https://edvia-bis8.onrender.com/api/quizzes/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -91,7 +91,7 @@ function StudentQuiz() {
       }))
 
       const response = await fetch(
-        `http://localhost:5000/api/quizzes/${id}/submit`,
+        `https://edvia-bis8.onrender.com/api/quizzes/${id}/submit`,
         {
           method: 'POST',
           headers: {

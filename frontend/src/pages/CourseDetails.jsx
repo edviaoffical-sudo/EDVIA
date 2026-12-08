@@ -71,7 +71,7 @@ function CourseDetails() {
         }
 
         const response = await fetch(
-          `http://localhost:5000/api/courses/${id}`,
+          `https://edvia-bis8.onrender.com/api/courses/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -90,7 +90,7 @@ function CourseDetails() {
 
         if (user.role === 'student') {
           const enrollmentResponse = await fetch(
-            `http://localhost:5000/api/enrollments/check/${id}`,
+            `https://edvia-bis8.onrender.com/api/enrollments/check/${id}`,
             {
               headers: {
                 Authorization: `Bearer ${token}`
@@ -111,7 +111,7 @@ function CourseDetails() {
           // Load saved progress if student is enrolled
           if (enrollmentData.enrolled) {
             const progressResponse = await fetch(
-              `http://localhost:5000/api/enrollments/progress/${id}`,
+              `https://edvia-bis8.onrender.com/api/enrollments/progress/${id}`,
               {
                 headers: {
                   Authorization: `Bearer ${token}`
@@ -163,7 +163,7 @@ function CourseDetails() {
         setQuizError('')
 
         const response = await fetch(
-          `http://localhost:5000/api/quizzes/course/${id}`,
+          `https://edvia-bis8.onrender.com/api/quizzes/course/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -198,7 +198,7 @@ function CourseDetails() {
       setError('')
 
       const response = await fetch(
-        'http://localhost:5000/api/enrollments',
+        'https://edvia-bis8.onrender.com/api/enrollments',
         {
           method: 'POST',
           headers: {
@@ -242,7 +242,7 @@ function CourseDetails() {
       setMessage('')
 
       const response = await fetch(
-        'http://localhost:5000/api/enrollments/complete-lesson',
+        'https://edvia-bis8.onrender.com/api/enrollments/complete-lesson',
         {
           method: 'POST',
           headers: {

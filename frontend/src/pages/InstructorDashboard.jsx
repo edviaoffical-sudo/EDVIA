@@ -26,7 +26,7 @@ function InstructorDashboard() {
         }
 
         const response = await fetch(
-          'http://localhost:5000/api/courses/my-courses',
+          'https://edvia-bis8.onrender.com/api/courses/my-courses',
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -71,7 +71,7 @@ function InstructorDashboard() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/quizzes/generate/${courseId}`,
+        `https://edvia-bis8.onrender.com/api/quizzes/generate/${courseId}`,
         {
           method: 'POST',
           headers: {
@@ -116,7 +116,7 @@ function InstructorDashboard() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}`,
+        `https://edvia-bis8.onrender.com/api/courses/${courseId}`,
         {
           method: 'DELETE',
           headers: {

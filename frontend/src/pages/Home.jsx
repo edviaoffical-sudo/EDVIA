@@ -149,7 +149,7 @@ function Home() {
         setCourseError("");
 
         const response = await fetch(
-          "http://localhost:5000/api/courses"
+          "https://edvia-bis8.onrender.com/api/courses"
         );
 
         if (!response.ok) {

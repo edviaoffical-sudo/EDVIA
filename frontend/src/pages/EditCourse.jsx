@@ -31,7 +31,7 @@ function EditCourse() {
         }
 
         const response = await fetch(
-          `http://localhost:5000/api/courses/${id}`,
+          `https://edvia-bis8.onrender.com/api/courses/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -80,7 +80,7 @@ function EditCourse() {
       const token = localStorage.getItem('token')
 
       const response = await fetch(
-        `http://localhost:5000/api/courses/${id}`,
+        `https://edvia-bis8.onrender.com/api/courses/${id}`,
         {
           method: 'PUT',
           headers: {

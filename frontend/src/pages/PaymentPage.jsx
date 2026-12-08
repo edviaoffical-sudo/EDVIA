@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import './PaymentPage.css'
 
-const API_URL = 'http://localhost:5000/api'
+const API_URL = 'https://edvia-bis8.onrender.com/api'
 
 function PaymentPage() {
   const { courseId } = useParams()

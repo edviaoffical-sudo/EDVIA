@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-const API = 'http://localhost:5000/api'
+const API = 'https://edvia-bis8.onrender.com/api'
 
 function Assignments() {
   const navigate = useNavigate()

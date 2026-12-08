@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import '../App.css'
 import './AdminDashboard.css'
 
-const API_URL = 'http://localhost:5000/api/admin'
-const PRICING_API = 'http://localhost:5000/api/admin-course-pricing'
+const API_URL = 'https://edvia-bis8.onrender.com/api/admin'
+const PRICING_API = 'https://edvia-bis8.onrender.com/api/admin-course-pricing'
 
 function AdminDashboard() {
   const [activeTab, setActiveTab] = useState('overview')

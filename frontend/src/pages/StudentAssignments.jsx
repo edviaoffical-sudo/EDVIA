@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './StudentAssignments.css'
 
-const API = 'http://localhost:5000/api'
+const API = 'https://edvia-bis8.onrender.com/api'
 
 function StudentAssignments() {
   const navigate = useNavigate()

@@ -37,10 +37,10 @@ function Certificates() {
       }
 
       const [certificateResponse, courseResponse] = await Promise.all([
-        fetch('http://localhost:5000/api/certificates/my-certificates', {
+        fetch('https://edvia-bis8.onrender.com/api/certificates/my-certificates', {
           headers
         }),
-        fetch('http://localhost:5000/api/enrollments/my-courses', {
+        fetch('https://edvia-bis8.onrender.com/api/enrollments/my-courses', {
           headers
         })
       ])
@@ -80,7 +80,7 @@ function Certificates() {
 
           try {
             const response = await fetch(
-              `http://localhost:5000/api/certificates/eligibility/${courseId}`,
+              `https://edvia-bis8.onrender.com/api/certificates/eligibility/${courseId}`,
               { headers }
             )
 
@@ -113,7 +113,7 @@ function Certificates() {
       setError('')
 
       const response = await fetch(
-        `http://localhost:5000/api/certificates/generate/${courseId}`,
+        `https://edvia-bis8.onrender.com/api/certificates/generate/${courseId}`,
         {
           method: 'POST',
           headers: {
