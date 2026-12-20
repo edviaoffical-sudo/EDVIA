@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import '../App.css'
 import './InstructorDashboard.css'
 
@@ -388,19 +388,22 @@ function InstructorDashboard() {
 
                     </div>
 
-                    {/* Separate Manage Lessons Page */}
-                    <button
-                      type="button"
+                    {/* Manage Lessons Navigation */}
+                    <Link
+                      to={`/manage-lessons/${course._id}`}
                       className="edvia-instructor-edit"
                       style={{
+                        display: 'flex',
                         width: '100%',
-                        marginTop: '10px'
+                        marginTop: '10px',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        textDecoration: 'none',
+                        boxSizing: 'border-box'
                       }}
-                      onClick={() => navigate(`/manage-lessons/${course._id}`)}
                     >
-                      Manage Lessons
-                      <span style={{ marginLeft: '8px' }}>→</span>
-                    </button>
+                      Manage Lessons →
+                    </Link>
 
                     <div className="edvia-instructor-course-actions-row">
 

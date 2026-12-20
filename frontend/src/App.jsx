@@ -24,6 +24,7 @@ import EditCourse from './pages/EditCourse'
 import CourseDetails from './pages/CourseDetails'
 import AddLesson from './pages/AddLesson'
 import EditLesson from './pages/EditLesson'
+import ManageLessons from './pages/ManageLessons'
 import PaymentPage from './pages/PaymentPage'
 import AICourseGenerator from './pages/AICourseGenerator'
 
@@ -275,6 +276,16 @@ function App() {
           element={
             <ProtectedRoute role="instructor">
               <AddLesson />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Manage All Lessons */}
+        <Route
+          path="/manage-lessons/:id"
+          element={
+            <ProtectedRoute role="instructor">
+              <ManageLessons />
             </ProtectedRoute>
           }
         />
