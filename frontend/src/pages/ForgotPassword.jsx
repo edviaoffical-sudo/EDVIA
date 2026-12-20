@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../App.css'
 
+const API_URL = 'https://edvia-bis8.onrender.com'
+
 function ForgotPassword() {
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
@@ -18,27 +20,38 @@ function ForgotPassword() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/auth/forgot-password',
+        `${API_URL}/api/auth/forgot-password`,
         {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify({ email })
+          body: JSON.stringify({
+            email: email.trim()
+          })
         }
       )
 
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.message || 'Request failed')
+        throw new Error(
+          data.message || 'Unable to send password reset link.'
+        )
       }
 
-      setMessage(data.message)
+      setMessage(
+        data.message || 'Password reset link sent successfully. Please check your email.'
+      )
+
       setEmail('')
 
     } catch (err) {
-      setError(err.message || 'Something went wrong')
+      setError(
+        err.message === 'Failed to fetch'
+          ? 'Unable to connect to the server. Please try again.'
+          : err.message
+      )
     } finally {
       setLoading(false)
     }
@@ -75,7 +88,10 @@ function ForgotPassword() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="edvia-forgot-form">
+        <form
+          onSubmit={handleSubmit}
+          className="edvia-forgot-form"
+        >
 
           <div className="edvia-forgot-field">
             <label htmlFor="forgot-email">
