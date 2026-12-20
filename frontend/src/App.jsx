@@ -23,6 +23,7 @@ import CreateCourse from './pages/CreateCourse'
 import EditCourse from './pages/EditCourse'
 import CourseDetails from './pages/CourseDetails'
 import AddLesson from './pages/AddLesson'
+import EditLesson from './pages/EditLesson'
 import PaymentPage from './pages/PaymentPage'
 import AICourseGenerator from './pages/AICourseGenerator'
 
@@ -274,6 +275,16 @@ function App() {
           element={
             <ProtectedRoute role="instructor">
               <AddLesson />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Edit Existing Lesson */}
+        <Route
+          path="/edit-lesson/:id/:lessonId"
+          element={
+            <ProtectedRoute role="instructor">
+              <EditLesson />
             </ProtectedRoute>
           }
         />

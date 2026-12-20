@@ -360,7 +360,57 @@ function InstructorDashboard() {
                     </span>
                   </div>
 
-                  {/* EXPLICIT TWO-ROW COURSE ACTION LAYOUT */}
+                  {/* EDIT INDIVIDUAL LESSONS */}
+                  <div style={{ marginTop: '16px' }}>
+                    <h4 style={{ marginBottom: '10px' }}>
+                      Manage Lessons
+                    </h4>
+
+                    {course.lessons?.length > 0 ? (
+                      <div style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '10px'
+                      }}>
+                        {course.lessons.map((lesson, index) => (
+                          <div
+                            key={lesson._id}
+                            style={{
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              alignItems: 'center',
+                              gap: '10px',
+                              padding: '10px',
+                              border: '1px solid #e5e7eb',
+                              borderRadius: '8px'
+                            }}
+                          >
+                            <span style={{ fontSize: '14px' }}>
+                              {index + 1}. {lesson.title}
+                            </span>
+
+                            <button
+                              type="button"
+                              className="edvia-instructor-edit"
+                              onClick={() =>
+                                navigate(
+                                  `/edit-lesson/${course._id}/${lesson._id}`
+                                )
+                              }
+                            >
+                              Edit Lesson
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p style={{ fontSize: '14px', color: '#777' }}>
+                        No lessons added yet.
+                      </p>
+                    )}
+                  </div>
+
+                  {/* EXISTING COURSE ACTIONS */}
                   <div className="edvia-instructor-course-actions">
 
                     <div className="edvia-instructor-course-actions-row">

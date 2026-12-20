@@ -316,3 +316,97 @@ router.get('/:id', authMiddleware, async (req, res) => {
 })
 
 module.exports = router
+
+
+
+// UPDATE INDIVIDUAL LESSON - INSTRUCTOR
+router.put(
+  '/:id/lessons/:lessonId',
+  authMiddleware,
+  instructorOnly,
+  async (req, res) => {
+    try {
+      const { id, lessonId } = req.params
+
+      if (
+        !mongoose.Types.ObjectId.isValid(id) ||
+        !mongoose.Types.ObjectId.isValid(lessonId)
+      ) {
+        return res.status(400).json({
+          message: 'Invalid course or lesson ID'
+        })
+      }
+
+      const course = await Course.findOne({
+        _id: id,
+        instructor: req.user.id
+      })
+
+      if (!course) {
+        return res.status(404).json({
+          message: 'Course not found or access denied'
+        })
+      }
+
+      const lesson = course.lessons.id(lessonId)
+
+      if (!lesson) {
+        return res.status(404).json({
+          message: 'Lesson not found'
+        })
+      }
+
+      const {
+        title,
+        description,
+        videoUrl,
+        pdfUrl,
+        resources,
+        learningObjectives
+      } = req.body
+
+      if (title !== undefined) {
+        if (typeof title !== 'string' || !title.trim()) {
+          return res.status(400).json({
+            message: 'Lesson title is required'
+          })
+        }
+        lesson.title = title.trim()
+      }
+
+      if (description !== undefined) lesson.description = description
+      if (videoUrl !== undefined) lesson.videoUrl = videoUrl
+      if (pdfUrl !== undefined) lesson.pdfUrl = pdfUrl
+
+      if (resources !== undefined) {
+        if (!Array.isArray(resources)) {
+          return res.status(400).json({
+            message: 'Resources must be an array'
+          })
+        }
+        lesson.resources = resources
+      }
+
+      if (learningObjectives !== undefined) {
+        if (!Array.isArray(learningObjectives)) {
+          return res.status(400).json({
+            message: 'Learning objectives must be an array'
+          })
+        }
+        lesson.learningObjectives = learningObjectives
+      }
+
+      await course.save()
+
+      res.status(200).json({
+        message: 'Lesson updated successfully',
+        lesson
+      })
+    } catch (error) {
+      console.error('Lesson update error:', error.message)
+      res.status(500).json({
+        message: 'Failed to update lesson'
+      })
+    }
+  }
+)
