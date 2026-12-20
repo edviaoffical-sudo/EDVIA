@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import '../App.css'
@@ -32,7 +33,7 @@ function ResetPassword() {
 
     try {
       const response = await fetch(
-        `https://edvia-bis8.onrender.com/api/auth/reset-password/${encodeURIComponent(token)}`,
+        `http://localhost:5000/api/auth/reset-password/${encodeURIComponent(token)}`,
         {
           method: 'POST',
           headers: {

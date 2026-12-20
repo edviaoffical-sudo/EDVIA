@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../App.css'
@@ -17,7 +18,7 @@ function ForgotPassword() {
 
     try {
       const response = await fetch(
-        'https://edvia-bis8.onrender.com/api/auth/forgot-password',
+        'http://localhost:5000/api/auth/forgot-password',
         {
           method: 'POST',
           headers: {

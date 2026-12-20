@@ -146,6 +146,7 @@ function InstructorDashboard() {
   return (
     <main className="edvia-instructor">
 
+      {/* Dashboard Header */}
       <header className="edvia-instructor-header">
         <div>
           <span className="edvia-instructor-label">
@@ -169,6 +170,7 @@ function InstructorDashboard() {
         </button>
       </header>
 
+      {/* Dashboard Statistics */}
       <section className="edvia-instructor-stats">
 
         <article className="edvia-instructor-stat">
@@ -200,6 +202,7 @@ function InstructorDashboard() {
 
       </section>
 
+      {/* Quick Actions */}
       <section className="edvia-instructor-section">
 
         <div className="edvia-instructor-section-heading">
@@ -265,6 +268,7 @@ function InstructorDashboard() {
         </div>
       </section>
 
+      {/* Course Management */}
       <section className="edvia-instructor-section">
 
         <div className="edvia-instructor-section-heading edvia-instructor-course-heading">
@@ -328,6 +332,7 @@ function InstructorDashboard() {
                 key={course._id}
               >
 
+                {/* Course Image */}
                 <div className="edvia-instructor-course-image">
                   {course.thumbnail ? (
                     <img
@@ -343,6 +348,7 @@ function InstructorDashboard() {
 
                 <div className="edvia-instructor-course-body">
 
+                  {/* Course Information */}
                   <div className="edvia-instructor-course-tags">
                     <span>{course.category || 'General'}</span>
                     <span>{course.level || 'Beginner'}</span>
@@ -360,60 +366,11 @@ function InstructorDashboard() {
                     </span>
                   </div>
 
-                  {/* EDIT INDIVIDUAL LESSONS */}
-                  <div style={{ marginTop: '16px' }}>
-                    <h4 style={{ marginBottom: '10px' }}>
-                      Manage Lessons
-                    </h4>
-
-                    {course.lessons?.length > 0 ? (
-                      <div style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '10px'
-                      }}>
-                        {course.lessons.map((lesson, index) => (
-                          <div
-                            key={lesson._id}
-                            style={{
-                              display: 'flex',
-                              justifyContent: 'space-between',
-                              alignItems: 'center',
-                              gap: '10px',
-                              padding: '10px',
-                              border: '1px solid #e5e7eb',
-                              borderRadius: '8px'
-                            }}
-                          >
-                            <span style={{ fontSize: '14px' }}>
-                              {index + 1}. {lesson.title}
-                            </span>
-
-                            <button
-                              type="button"
-                              className="edvia-instructor-edit"
-                              onClick={() =>
-                                navigate(
-                                  `/edit-lesson/${course._id}/${lesson._id}`
-                                )
-                              }
-                            >
-                              Edit Lesson
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p style={{ fontSize: '14px', color: '#777' }}>
-                        No lessons added yet.
-                      </p>
-                    )}
-                  </div>
-
-                  {/* EXISTING COURSE ACTIONS */}
+                  {/* Course Actions */}
                   <div className="edvia-instructor-course-actions">
 
                     <div className="edvia-instructor-course-actions-row">
+
                       <button
                         type="button"
                         className="edvia-instructor-edit"
@@ -428,9 +385,25 @@ function InstructorDashboard() {
                       >
                         Add Lessons
                       </button>
+
                     </div>
 
+                    {/* Separate Manage Lessons Page */}
+                    <button
+                      type="button"
+                      className="edvia-instructor-edit"
+                      style={{
+                        width: '100%',
+                        marginTop: '10px'
+                      }}
+                      onClick={() => navigate(`/manage-lessons/${course._id}`)}
+                    >
+                      Manage Lessons
+                      <span style={{ marginLeft: '8px' }}>→</span>
+                    </button>
+
                     <div className="edvia-instructor-course-actions-row">
+
                       <button
                         type="button"
                         onClick={() =>
@@ -455,6 +428,7 @@ function InstructorDashboard() {
                           ? 'Deleting...'
                           : 'Delete Course'}
                       </button>
+
                     </div>
 
                   </div>
